@@ -1,6 +1,3 @@
-# ShopManagementSystem
-This application was created as a final project for the Web Technologies subject. The Shop Management System is a web-based application built to help small shop owners easily handle their daily inventory, products, and sales. It offers a single platform to monitor stock levels, add new items and update prices.
-
 ## Run the backend locally
 
 You’ll need Java 17 or newer and MySQL 8. Start MySQL on port `3306`, then switch to the `backend` branch and pull the latest changes.
@@ -47,8 +44,22 @@ To run from PowerShell instead, use these commands from `backend`:
 $env:DB_PASSWORD = Read-Host "Enter your shop_app password"
 .\mvnw.cmd spring-boot:run
 ```
-Look for `Started BackendApplication` in the console.
 
 ### 4. Run the tests
 
 From `backend`, run `./mvnw test` on macOS or Linux, or `.\mvnw.cmd test` in Windows PowerShell. Tests use an in-memory H2 database and can run without MySQL.
+
+### View the database in MySQL Workbench (optional)
+1. Open MySQL Workbench and click **+** next to **Database Connections**.
+2. Enter these settings:
+
+   | Field | Value |
+      |---|---|
+   | Caption | `Shop Management` |
+   | Connection method | `mysql` (Standard TCP/IP) |
+   | User name | `shop_app` |
+   | Host name | `127.0.0.1` |
+   | Port | `3306` |
+   | Default schema | `shop_management` |
+
+3. Click **Test Connection** and enter your local `shop_app` password. If it succeeds, click **OK** and open the saved connection.
